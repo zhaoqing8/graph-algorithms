@@ -1,0 +1,7 @@
+4 6
+same 1 2
+unite 1 2
+same 1 2
+find 2
+unite 2 1
+find 3
