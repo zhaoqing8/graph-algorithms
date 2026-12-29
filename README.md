@@ -1,6 +1,6 @@
 # Graph Algorithms — 问题求解（三）
 
-**S4：期末大作业候选交付版。** 采用 C++17、面向对象图模型和按问题封装的算法类，提供 52 个独立命令入口、逐命令样例、自动化测试与 GitHub Actions 检查。中国邮递员与 Christofides 使用有上限的精确匹配子集 DP，不能视为任意规模的多项式加权花算法。
+**S4：期末大作业交付版（已完成 Linux 与 macOS 实机兼容性验收）。** 采用 C++17、面向对象图模型和按问题封装的算法类，提供 52 个独立命令入口、逐命令样例、自动化测试与 GitHub Actions 检查。中国邮递员与 Christofides 使用有上限的精确匹配子集 DP，不能视为任意规模的多项式加权花算法。
 
 ## 1. 快速开始（助教 / Agent）
 
@@ -18,7 +18,7 @@ bash scripts/run.sh --list
 - test.sh 重新构建并运行全部 C++ 性质测试和 CLI 样例/错误用例；成功退出 0，任何失败返回非零。
 - run.sh 可直接运行任意算法；未构建或相关源文件较新时自动构建，构建日志写入 stderr，不混入算法 stdout。运行与当前工作目录无关。
 - 使用其他编译器：`CXX=clang++ bash scripts/build.sh` 或 `CXX=clang++ bash scripts/test.sh`，需本机安装编译器。run.sh 默认复用现有可执行文件。
-- `.github/workflows/test.yml` 配置 Linux/g++ 和 macOS/clang++ 的 CI；真实 GitHub Actions 记录需推送仓库后验证。
+- `.github/workflows/test.yml` 配置 Linux/g++ 和 macOS/clang++ 的 CI。Linux 远程测试全部通过；macOS 云端任务两次排队后被取消，未实际执行。2026-12-29 已在 MacBook 上从 GitHub 全新克隆，使用 `CXX=clang++ bash scripts/test.sh` 完成全部实机测试。详见 [验收记录](docs/verification.md) 和 [GitHub Actions](https://github.com/zhaoqing8/graph-algorithms/actions/runs/52113424180)。
 
 ### 单个算法
 
@@ -206,10 +206,10 @@ n 表示顶点数，m 表示逻辑边数。以下为当前实现实际采用的�
 - S3 扩展：1099 张五点以内简单图，枚举定义检验点/边连通度，并检查强连通定向、补图与判圈；160 组随机多重图以及小规模度量 TSP 排列穷举（Christofides 3/2 界），500 次随机 GraphPair 翻转/补图操作。
 - S3 补充最短路：重复平方与 Floyd 交叉、传递闭包以 BFS 验证、瓶颈距离通过阈值过滤后的可达性验证。
 - S4：全部 52 个 CLI 样例、每个命令的双入口帮助、特殊结果、非法输入、方向、工作目录独立性均自动检查。
-- 这些是当前本地测试，不代表通过老师官方 OJ 或任意规模输入。未完成大规模压力测试。
+- 上述自建测试已在 Linux/g++（GitHub Actions）与 macOS/clang++（实机从 GitHub 全新克隆）通过，不代表通过老师官方 OJ 或任意规模输入。未完成大规模压力测试。
 
 ## 7. 实现限制与提交前核对
 
-核心课程模块已实现或有明确受限实现；未完成通用多项式最小权完美匹配算法。课堂范围由本学年周历、CH 教材、TC 24–25 章及历史辅助课件核对，CH6.4 TSP 等为扩展项，不将其认定为本学年课堂必做。统一 CLI、逐算法标准输入输出示例以及本地干净目录验证已完成；GitHub 发布后的真实远程克隆和 Actions 状态、老师正式测试仍未验证。
+核心课程模块已实现或有明确受限实现；未完成通用多项式最小权完美匹配算法。课堂范围由本学年周历、CH 教材、TC 24–25 章及历史辅助课件核对，CH6.4 TSP 等为扩展项，不将其认定为本学年课堂必做。统一 CLI、逐算法标准输入输出示例以及本地干净目录验证已完成。GitHub 公开仓库已发布，真实远程克隆、Linux 自动化测试和 macOS 实机测试均已通过；macOS 云端任务被取消，不计作 CI 通过；老师正式测试尚未执行。
 
 源码迁移与出处说明见 [docs/source-audit.md](docs/source-audit.md)；验收记录见 [docs/verification.md](docs/verification.md)，后续维护约定见 AGENTS.md。
